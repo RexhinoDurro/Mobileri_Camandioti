@@ -10,7 +10,7 @@ const week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
 export function HoursTable({ dict, className = "" }: { dict: Dictionary; className?: string }) {
   const c = dict.contact;
   return (
-    <table className={`w-full border-t border-ink text-left ${className}`}>
+    <table className={`w-full border-t border-line text-left ${className}`}>
       <caption className="sr-only">{c.hours}</caption>
       <tbody>
         {week.map((day) => {
@@ -18,7 +18,7 @@ export function HoursTable({ dict, className = "" }: { dict: Dictionary; classNa
           return (
             <tr key={day} className="border-b border-line">
               <th scope="row" className="py-3 pr-4 font-normal text-muted">{c.days[day]}</th>
-              <td className="type-num py-3 text-right font-medium">{blocks.length ? blocks.map((h) => `${h.opens} – ${h.closes}`).join(", ") : c.closed}</td>
+              <td className={`type-num py-3 text-right font-medium ${blocks.length ? "" : "text-muted"}`}>{blocks.length ? blocks.map((h) => `${h.opens} – ${h.closes}`).join(", ") : c.closed}</td>
             </tr>
           );
         })}

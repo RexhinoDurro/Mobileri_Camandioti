@@ -43,7 +43,7 @@ const en = {
   cta: {
     call: "Call {phone}",
     callShort: "Call",
-    whatsapp: "Message on WhatsApp",
+    whatsapp: "Message us on WhatsApp",
     whatsappShort: "WhatsApp",
     seeWork: "See the products",
     quote: "Ask for a quote",
